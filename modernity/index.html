@@ -1,3 +1,9 @@
+---
+# The Modernity landing page. It keeps its own look (styles below) and lists
+# every essay in _essays/ automatically, newest first. No layout on purpose.
+layout: null
+title: "Modernity & the Western canon"
+---
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,6 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ananth Vankipuram's notes on modernity and the Western canon: reason, progress, technology, freedom, nihilism, bureaucracy, and the problem of the good life." />
     <title>Ananth Vankipuram — Modernity &amp; the Western Canon</title>
+    <link rel="alternate" type="application/atom+xml" title="Modernity &amp; the Western canon" href="{{ '/modernity/feed.xml' | relative_url }}" />
     <style>
       :root {
         --bg: #fafafa;
@@ -141,17 +148,17 @@
           <div class="eyebrow">Latest notes</div>
           <div class="rule"></div>
 
+          {% assign essays = site.essays | sort: "date" | reverse %}
+          {% for e in essays %}
           <article class="post">
-            <div class="date">19 Sep 2026</div>
+            <div class="date">{{ e.date | date: "%-d %b %Y" }}</div>
             <div>
-              <h3><a href="../blog/2026-09-19-rationality-and-the-machine.html">When Rationality Becomes the Measure of Everything</a></h3>
-              <p class="dek">
-                Aristotle, Descartes, Bacon, Weber, and Heidegger on a question that becomes harder
-                as modernity becomes more capable: what happens when optimization becomes our default language for living?
-              </p>
-              <div class="tags">ARISTOTLE · DESCARTES · BACON · WEBER · HEIDEGGER</div>
+              <h3><a href="{{ e.url | relative_url }}">{{ e.title }}</a></h3>
+              {% if e.summary %}<p class="dek">{{ e.summary }}</p>{% endif %}
+              {% if e.thinkers %}<div class="tags">{{ e.thinkers | join: " · " | upcase }}</div>{% endif %}
             </div>
           </article>
+          {% endfor %}
         </section>
 
         <section id="themes">

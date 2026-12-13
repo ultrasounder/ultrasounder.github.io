@@ -39,19 +39,27 @@ collections:
   projects:        # open-source projects, one file per repo, in _projects/
     output: true
     permalink: /projects/:name/
+  essays:          # Modernity essays, one Markdown file each, in _essays/ (YYYY-MM-DD-slug.md)
+    output: true
+    permalink: /modernity/:title/
 
 defaults:
   - scope: { path: "", type: work }
     values: { layout: case-study }
   - scope: { path: "", type: projects }
     values: { layout: project }
+  - scope: { path: "", type: essays }
+    values: { layout: modernity-essay }
   - scope: { path: "", type: posts }
     values: { layout: post }
   - scope: { path: "" }
     values: { image: /images/ananth.jpg }
 
 feed:
-  path: feed.xml
+  path: feed.xml                  # engineering notes (_posts/)
+  collections:
+    essays:
+      path: /modernity/feed.xml   # Modernity essays (_essays/)
 
 # Files that exist in the repo but are not part of the website.
 exclude:

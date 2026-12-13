@@ -25,7 +25,7 @@ jobs:
 
       - name: Confirm key pages were generated
         run: |
-          for f in index.html work/index.html projects/index.html notes/index.html resume/index.html about/index.html hardware/index.html ai/index.html modernity/index.html; do
+          for f in blog/2026-09-19-rationality-and-the-machine.html index.html work/index.html projects/index.html notes/index.html resume/index.html about/index.html hardware/index.html ai/index.html modernity/index.html; do
             test -s "_site/$f" || { echo "Missing _site/$f"; exit 1; }
           done
           echo "All key pages built."
