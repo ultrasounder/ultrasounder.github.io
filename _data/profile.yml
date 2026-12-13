@@ -1,0 +1,39 @@
+# Who you are, in one place. Every page reads from this file.
+# Empty strings ("") hide that item on the site.
+
+name: Ananth Vankipuram
+tagline: "Learn the toolchain. Measure the machine."
+
+# One sentence that follows "I'm Ananth Vankipuram, ..." on the home page.
+headline: >-
+  an electrical engineer who validates DDR5 memory and PCIe links on server
+  platforms, and builds the AI tooling that turns margin data into production
+  decisions.
+
+location: "Bay Area, CA"
+
+years: "15+ years"
+degree: "MSEE, Northern Illinois University"
+education:
+  - degree: "Master of Science, Electrical Engineering"
+    school: "Northern Illinois University"
+    location: "DeKalb, IL"
+
+links:
+  github: "https://github.com/ultrasounder"
+  linkedin: ""          # TODO: paste your LinkedIn profile URL
+  email: ""             # TODO: the address you want public; leave "" to hide it
+
+# Public resume PDF. Put the file at this path (inside assets/pdf/ in this repo);
+# the download button appears automatically once the file exists.
+# Export a version WITHOUT your phone number before publishing it.
+resumes:
+  - label: "Download PDF"
+    file: /assets/pdf/Ananth_Vankipuram_Resume.pdf
+
+# "Now" list on the home page. Keep it to three lines and update it monthly.
+now_updated: "December 2026"
+now:
+  - "Validating DDR5 memory and PCIe Gen4 NVMe margins on an AMD EPYC Embedded server platform at Cisco."
+  - "Building LinkTriage, an AI agent for PCIe link-health triage, in public."
+  - "On the side: <a href=\"/modernity/\">essays on modernity and the Western canon</a>."

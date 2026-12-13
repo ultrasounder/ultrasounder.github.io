@@ -1,196 +1,92 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ananth Vankipuram's notes on modernity and the Western canon: reason, progress, technology, freedom, nihilism, bureaucracy, and the problem of the good life." />
-    <title>Ananth Vankipuram — Modernity &amp; the Western Canon</title>
-    <style>
-      :root {
-        --bg: #fafafa;
-        --paper: #ffffff;
-        --ink: #171717;
-        --muted: #737373;
-        --line: #e5e5e5;
-        --accent: #1d4ed8;
-      }
-      * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: Georgia, "Times New Roman", serif;
-        line-height: 1.75;
-      }
-      a { color: inherit; }
-      a:hover { color: var(--accent); }
-      .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-      header { padding: 28px 0 76px; }
-      nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 24px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 14px;
-      }
-      .name { font-weight: 700; text-decoration: none; }
-      .navlinks { display: flex; gap: 18px; color: var(--muted); flex-wrap: wrap; }
-      .navlinks a { text-decoration: none; }
-      .hero { padding-top: 56px; }
-      .eyebrow {
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        text-transform: uppercase;
-        letter-spacing: .14em;
-        font-size: 12px;
-        color: var(--muted);
-        font-weight: 700;
-      }
-      h1 {
-        font-size: clamp(42px, 8vw, 76px);
-        line-height: 1.02;
-        letter-spacing: -.03em;
-        margin: 10px 0 18px;
-        font-weight: 700;
-      }
-      .intro { font-size: 21px; color: #404040; max-width: 720px; margin: 0; }
-      .manifesto { margin-top: 26px; color: var(--muted); max-width: 720px; }
-      main { padding-bottom: 100px; }
-      section { margin-top: 68px; }
-      .rule { border-top: 1px solid var(--line); }
-      .post {
-        display: grid;
-        grid-template-columns: 130px 1fr;
-        gap: 28px;
-        padding: 26px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .date {
-        color: var(--muted);
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 13px;
-        line-height: 1.5;
-      }
-      .post h3 { font-size: 24px; line-height: 1.25; margin: 0 0 8px; }
-      .post h3 a { text-decoration: none; }
-      .dek { margin: 0 0 10px; color: #404040; }
-      .tags {
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 12px;
-        color: var(--muted);
-      }
-      .topics {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px 18px;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 14px;
-      }
-      .topics a { color: #525252; text-decoration: none; }
-      .topics a:hover { color: var(--accent); }
-      .now { color: #404040; max-width: 720px; }
-      .now strong { color: var(--ink); }
-      footer {
-        border-top: 1px solid var(--line);
-        margin-top: 80px;
-        padding: 22px 0 48px;
-        color: var(--muted);
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        font-size: 13px;
-      }
-      @media (max-width: 650px) {
-        header { padding-bottom: 44px; }
-        .hero { padding-top: 40px; }
-        .post { grid-template-columns: 1fr; gap: 8px; }
-        .navlinks { gap: 12px; }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="wrap">
-      <header>
-        <nav>
-          <a class="name" href="./">Ananth Vankipuram</a>
-          <div class="navlinks">
-            <a href="#notes">Notes</a>
-            <a href="#themes">Themes</a>
-            <a href="engineering/">Engineering</a>
-            <a href="#about">About</a>
-            <a href="https://github.com/ultrasounder">GitHub</a>
-          </div>
-        </nav>
+---
+layout: default
+description: "Ananth Vankipuram: hardware validation and signal-integrity engineer (DDR5, PCIe, memory RAS) building AI agents for hardware triage."
+---
+{% assign p = site.data.profile %}
 
-        <div class="hero">
-          <div class="eyebrow">Modernity &amp; the Western canon</div>
-          <h1>What happens when reason becomes a way of life?</h1>
-          <p class="intro">
-            Notes on modernity through the Western canon: the rise of rationality, scientific method,
-            technological power, bureaucracy, progress, nihilism, freedom, and the problem of the good life.
-          </p>
-          <p class="manifesto">
-            The aim is not to reject modernity from a distance, nor to celebrate it uncritically.
-            It is to read the thinkers who made its tensions visible and use them to ask better questions
-            about the world we inhabit.
-          </p>
-        </div>
-      </header>
-
-      <main>
-        <section id="notes">
-          <div class="eyebrow">Latest notes</div>
-          <div class="rule"></div>
-
-          <article class="post">
-            <div class="date">19 Sep 2026</div>
-            <div>
-              <h3><a href="blog/2026-09-19-rationality-and-the-machine.html">When Rationality Becomes the Measure of Everything</a></h3>
-              <p class="dek">
-                Aristotle, Descartes, Bacon, Weber, and Heidegger on a question that becomes harder
-                as modernity becomes more capable: what happens when optimization becomes our default language for living?
-              </p>
-              <div class="tags">ARISTOTLE · DESCARTES · BACON · WEBER · HEIDEGGER</div>
-            </div>
-          </article>
-        </section>
-
-        <section id="themes">
-          <div class="eyebrow">Themes</div>
-          <div class="rule"></div>
-          <div class="topics" style="padding-top:22px">
-            <a href="#">Modernity</a>
-            <a href="#">Rationality</a>
-            <a href="#">Science</a>
-            <a href="#">Technology</a>
-            <a href="#">Progress</a>
-            <a href="#">Freedom</a>
-            <a href="#">Nihilism</a>
-            <a href="#">Bureaucracy</a>
-            <a href="#">The Good Life</a>
-            <a href="#">The Western Canon</a>
-          </div>
-        </section>
-
-        <section id="about">
-          <div class="eyebrow">About these notes</div>
-          <div class="rule"></div>
-          <p class="now">
-            <strong>This is a blog about modernity.</strong> I am interested in the intellectual history
-            behind the world we now take for granted: why calculation became a model of reason, why progress
-            became an expectation, why technological power became entangled with the idea of human advancement,
-            and what may be lost when those categories become unquestioned.
-          </p>
-          <p class="now">
-            The route into those questions is the Western canon—especially Aristotle, Descartes, Bacon,
-            Hume, Kant, Hegel, Nietzsche, Weber, Heidegger, Kafka, and the thinkers in conversation with them.
-            They disagree profoundly. That disagreement is part of the point.
-          </p>
-        </section>
-      </main>
-
-      <footer>
-        © 2026 Ananth Vankipuram · A small static blog on GitHub Pages.
-      </footer>
+<section class="hero graph-paper">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow reveal" style="--d:0">Hardware validation <b>·</b> Signal integrity <b>·</b> AI for hardware</p>
+      <h1 class="reveal" style="--d:1">{{ p.tagline }}</h1>
+      <p class="hero__lede reveal" style="--d:2">I'm <strong>{{ p.name }}</strong>, {{ p.headline }}</p>
+      <ul class="hero__meta reveal" style="--d:3">
+        <li>{{ p.years }} in hardware</li>
+        <li>{{ p.degree }}</li>
+        <li>{{ p.location }}</li>
+      </ul>
+      <div class="hero__actions reveal" style="--d:4">
+        <a class="btn btn--primary" href="{{ '/work/' | relative_url }}">See the work <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="{{ '/resume/' | relative_url }}">Resume</a>
+        <a class="btn" href="{{ p.links.github }}">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
-  </body>
-</html>
+
+    <figure class="instrument reveal" style="--d:2; margin:0">
+      <div class="instrument__bar"><span><span class="ch">CH1</span> · Eye diagram</span><span>Generated, not measured</span></div>
+      <div class="instrument__screen">{% include eye.svg %}</div>
+      <figcaption class="instrument__caption">The measurement behind most of my work: how much room a link has before it fails.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head"><h2 class="section__title">Start here</h2></div>
+    <p class="section__intro">Two lenses on the same body of work: the hardware itself, and the AI tooling around it.</p>
+    {% include track-cards.html %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title">Selected work</h2>
+      <a class="section__more" href="{{ '/work/' | relative_url }}">All case studies →</a>
+    </div>
+    {% assign featured = site.work | where: "featured", true | sort: "order" %}
+    {% include work-list.html items=featured %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title">Open source</h2>
+      <a class="section__more" href="{{ '/projects/' | relative_url }}">All projects →</a>
+    </div>
+    <div class="cards">
+      {% assign projects = site.projects | sort: "order" %}
+      {% for proj in projects %}{% include project-card.html p=proj %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <div class="section__head">
+        <h2 class="section__title">Now</h2>
+        <span class="section__more muted">Updated {{ p.now_updated }}</span>
+      </div>
+      <ul class="bullets">
+        {% for n in p.now %}<li>{{ n }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div>
+      <div class="section__head">
+        <h2 class="section__title">Experience</h2>
+        <a class="section__more" href="{{ '/resume/' | relative_url }}">Full resume →</a>
+      </div>
+      <ol class="timeline">
+        {% for job in site.data.experience %}
+        <li>
+          <span class="timeline__co">{{ job.company }}</span>
+          <span class="timeline__role">{{ job.role }}</span>
+          <span class="timeline__when">{{ job.start }} – {{ job.end }} · {{ job.location }}</span>
+        </li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</section>

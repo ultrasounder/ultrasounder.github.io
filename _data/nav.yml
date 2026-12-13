@@ -1,0 +1,11 @@
+# Top navigation, in order.
+- title: Work
+  url: /work/
+- title: Projects
+  url: /projects/
+- title: Notes
+  url: /notes/
+- title: Resume
+  url: /resume/
+- title: About
+  url: /about/

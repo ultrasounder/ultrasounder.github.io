@@ -1,0 +1,14 @@
+<header class="site-nav">
+  <nav class="wrap site-nav__inner" aria-label="Main">
+    <a class="site-nav__name" href="{{ '/' | relative_url }}"><svg class="mark" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true"><path d="M1 2.5C6 2.5 12 9.5 17 9.5M1 9.5C6 9.5 12 2.5 17 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>{{ site.data.profile.name }}</a>
+    <ul class="site-nav__links">
+      {% for item in site.data.nav %}
+        {% if page.url contains item.url %}
+          <li><a href="{{ item.url | relative_url }}" aria-current="page">{{ item.title }}</a></li>
+        {% else %}
+          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+</header>

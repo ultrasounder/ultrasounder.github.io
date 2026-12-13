@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<article>
+  <header class="page-head graph-paper">
+    <div class="wrap">
+      <p class="eyebrow"><a href="{{ '/work/' | relative_url }}">Work</a> <b>/</b> {{ page.company }} · {{ page.period }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="page-head__dek">{{ page.summary }}</p>
+    </div>
+  </header>
+
+  <div class="wrap cs">
+    <div class="cs__main">
+      {% if page.outcome %}
+      <div class="outcome">
+        <div class="outcome__label">Outcome</div>
+        <p class="outcome__text">{{ page.outcome }}</p>
+      </div>
+      {% endif %}
+      <div class="prose">
+        {{ content }}
+      </div>
+      {% if page.nda %}{% include nda-note.html %}{% endif %}
+      {% include work-pager.html %}
+    </div>
+
+    <aside class="cs__aside" aria-label="Case study details">
+      <dl class="meta">
+        <div><dt>Company</dt><dd>{{ page.company }}</dd></div>
+        <div><dt>Role</dt><dd>{{ page.role }}</dd></div>
+        <div><dt>When</dt><dd>{{ page.period }}</dd></div>
+        {% if page.skills %}<div><dt>Methods and tools</dt><dd>{% include tags.html items=page.skills limit=20 %}</dd></div>{% endif %}
+        {% if page.tracks %}
+        <div><dt>Most relevant to</dt><dd>
+          {% for t in page.tracks %}{% assign tr = site.data.tracks | where: "id", t | first %}{% if tr %}<a href="{{ tr.url | relative_url }}">{{ tr.label }}</a><br>{% endif %}{% endfor %}
+        </dd></div>
+        {% endif %}
+      </dl>
+    </aside>
+  </div>
+</article>

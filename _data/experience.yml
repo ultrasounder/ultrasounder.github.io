@@ -1,0 +1,55 @@
+# Work history, newest first. Used by the home page, /resume/ and /about/.
+# `work` lists the case-study file names (from _work/) to link under each role.
+
+- company: Cisco Systems
+  role: "Electrical Systems Engineer, Signal & Power Integrity and Hardware Validation"
+  location: San Jose, CA
+  start: Apr 2026
+  end: Present
+  highlights:
+    - "Own DDR5 memory and PCIe Gen4 NVMe signal-margining validation for an AMD EPYC Embedded server platform: margin search in both link directions at BER 1e-9 to 1e-11, per-lane eye scans, and DDR5 read/write Vref margining across BIOS/AGESA releases."
+    - "Root-caused a Gen4 x4 boot-SSD link that downtrained to Gen1 at the hot/low-voltage corner, and am qualifying a Gen4-rated connector with end-to-end channel simulation."
+    - "Framed the DDR5 production-readiness gate for the hardware director and built the data case."
+    - "Built Python validation tooling with AI coding assistants; run debug as an AI-enabled workflow."
+  work: [pcie-gen4-link-downtraining, ddr5-production-readiness-gate, pcie-tx-preset-doe, validation-data-pipeline]
+
+- company: Cepheid
+  role: "Staff Electrical Engineer, GeneXpert Molecular Diagnostics"
+  location: Sunnyvale, CA
+  start: Jan 2021
+  end: Sep 2025
+  highlights:
+    - "Architected the embedded computing platform for a molecular-diagnostics instrument and led the Gigabit Ethernet integration."
+    - "Designed the HDI system-on-module carrier PCB in Altium; brought up prototypes with the firmware team."
+    - "Released EVT/DVT revisions with NPI; ran EMI/EMC and IEC 61010-1 compliance with external labs."
+  work: [diagnostics-embedded-platform]
+
+- company: Illumina
+  role: "Senior Electrical Engineer"
+  location: Hayward, CA
+  start: Aug 2017
+  end: Dec 2020
+  highlights:
+    - "Led cross-functional failure analysis and root cause analysis on field failures of on-market instruments."
+    - "Fixed a legacy high-power LED-driver design flaw: up to $100K per quarter saved over one year, customer-reported issue eliminated."
+  work: [led-driver-field-failure]
+
+- company: Omnicell
+  role: "Senior Electrical Engineer"
+  location: Mountain View, CA
+  start: Jan 2014
+  end: Jul 2017
+  highlights:
+    - "Designed Altium PCBs for distributed embedded systems communicating over RS-485."
+    - "Debugged prototype PCBAs on site at the contract manufacturer in China through EVT/DVT."
+  work: []
+
+- company: Amazon Lab126
+  role: "Electrical Engineer"
+  location: Sunnyvale, CA
+  start: Aug 2011
+  end: Nov 2013
+  highlights:
+    - "Designed the MIPI CSI-2 flex circuit connecting the camera module to the TI OMAP processor for the Kindle Fire HD."
+    - "Managed camera-module factory operations through the full production ramp in China; brought up Android platforms with ADB."
+  work: [kindle-camera-ramp]

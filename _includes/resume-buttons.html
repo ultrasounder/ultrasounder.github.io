@@ -1,0 +1,5 @@
+{% comment %}
+  Download button for the resume PDF listed in _data/profile.yml (resumes:).
+  The button appears only once the PDF exists in assets/pdf/.
+{% endcomment %}{% for r in site.data.profile.resumes %}{% assign found = site.static_files | where: "path", r.file | first %}{% if found %}<a class="btn btn--primary" href="{{ r.file | relative_url }}">{{ r.label }} <span aria-hidden="true">↓</span></a>
+{% endif %}{% endfor %}

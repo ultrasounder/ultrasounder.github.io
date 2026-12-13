@@ -1,0 +1,5 @@
+{% assign all = site.work | sort: "order" %}{% assign idx = -1 %}{% for w in all %}{% if w.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}{% assign prev_i = idx | minus: 1 %}{% assign next_i = idx | plus: 1 %}
+<nav class="pager" aria-label="More case studies">
+  {% if idx > 0 %}{% assign pw = all[prev_i] %}<a href="{{ pw.url | relative_url }}">← {{ pw.short_title | default: pw.title }}</a>{% else %}<a href="{{ '/work/' | relative_url }}">← All case studies</a>{% endif %}
+  {% if idx >= 0 and next_i < all.size %}{% assign nw = all[next_i] %}<a href="{{ nw.url | relative_url }}">{{ nw.short_title | default: nw.title }} →</a>{% endif %}
+</nav>

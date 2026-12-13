@@ -1,0 +1,42 @@
+# Note series shown on /notes/. When a post is published, add its URL
+# (e.g. url: /notes/starter-design-energy/) and change status to published.
+# Drafts for these live in _drafts/.
+
+- id: hls-hackathon
+  title: "HLS hackathon series"
+  blurb: >-
+    hls4ml, Catapult, fixed-point arithmetic and accelerator energy, following
+    the hackathon's fixed flow: describe the network, train it, convert it to
+    fixed point, synthesize with HLS, measure time and power, and reason from
+    energy = power × time.
+  items:
+    - title: "Where the starter design's 8,994 nJ goes"
+      date: 2026-10-06
+      dek: "Trace per-layer area, power, time and energy so the score stops being a mysterious number."
+      status: draft
+      url: ""
+    - title: "Pruning in Python before touching HLS"
+      date: 2026-10-08
+      dek: "Use parameter counts, multiplication counts and repeated training runs to eliminate expensive designs before synthesis."
+      status: draft
+      url: ""
+    - title: "How few bits can a small CNN survive on?"
+      date: 2026-10-10
+      dek: "Fixed-point width, fractional bits, overflow, saturation, rounding, and the accuracy trade-off."
+      status: draft
+      url: ""
+    - title: "Reuse factor: silent snapping and why 1 wins"
+      date: 2026-10-12
+      dek: "Measure the area-versus-time trade-off instead of assuming fewer multipliers means lower energy."
+      status: draft
+      url: ""
+    - title: "RISC-V integration and submission"
+      date: 2026-10-14
+      dek: "The final integration step, where the design landed, and how to make the result reproducible."
+      status: draft
+      url: ""
+    - title: "Full parameters, final rank, lessons"
+      date: ""
+      dek: "The complete configuration and the lessons from the measured sweep, published after the contest closed."
+      status: draft
+      url: ""
