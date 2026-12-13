@@ -1,0 +1,44 @@
+---
+layout: default
+---
+<article>
+  <header class="page-head graph-paper">
+    <div class="wrap">
+      <p class="eyebrow"><a href="{{ '/projects/' | relative_url }}">Projects</a> <b>/</b> {{ page.kicker }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="page-head__dek">{{ page.summary }}</p>
+      <div class="page-head__actions">
+        {% if page.repo %}<a class="btn btn--primary" href="{{ page.repo }}">View the repo <span aria-hidden="true">↗</span></a>{% endif %}
+        {% include status.html status=page.status %}
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap cs">
+    <div class="cs__main">
+      {% if page.metric %}
+      <div class="outcome">
+        <div class="outcome__label">{{ page.metric_label | default: "Key result" }}</div>
+        <p class="outcome__text">{{ page.metric }}</p>
+      </div>
+      {% endif %}
+      <div class="prose">
+        {{ content }}
+      </div>
+    </div>
+
+    <aside class="cs__aside" aria-label="Project details">
+      <dl class="meta">
+        <div><dt>Status</dt><dd>{{ page.status }}</dd></div>
+        {% if page.started %}<div><dt>Started</dt><dd>{{ page.started }}</dd></div>{% endif %}
+        {% if page.repo %}<div><dt>Code</dt><dd><a href="{{ page.repo }}">{{ page.repo | remove: "https://" }}</a></dd></div>{% endif %}
+        {% if page.stack %}<div><dt>Stack</dt><dd>{% include tags.html items=page.stack limit=20 %}</dd></div>{% endif %}
+        {% if page.tracks %}
+        <div><dt>Most relevant to</dt><dd>
+          {% for t in page.tracks %}{% assign tr = site.data.tracks | where: "id", t | first %}{% if tr %}<a href="{{ tr.url | relative_url }}">{{ tr.label }}</a><br>{% endif %}{% endfor %}
+        </dd></div>
+        {% endif %}
+      </dl>
+    </aside>
+  </div>
+</article>

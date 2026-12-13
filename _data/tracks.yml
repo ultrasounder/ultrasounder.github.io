@@ -1,0 +1,21 @@
+# The two areas this site is organized around. Each has its own page
+# (hardware/index.html, ai/index.html). Case studies and projects join an area
+# by listing its id in their front matter, e.g. `tracks: [hardware, ai]`.
+
+- id: hardware
+  label: "Hardware"
+  title: "Validation, signal integrity and memory reliability"
+  url: /hardware/
+  pitch: >-
+    DDR5 and PCIe margining, root cause at environmental corners,
+    production-readiness gates, and the RAS questions behind them.
+  keywords: [DDR5, PCIe Gen4, lane margining, eye scans, AER, RAS, qualification, channel simulation]
+
+- id: ai
+  label: "AI for hardware"
+  title: "Agents grounded in telemetry"
+  url: /ai/
+  pitch: >-
+    Deterministic math, schema-validated verdicts, evals and human approval,
+    built by someone who has run the lab.
+  keywords: [Claude API, tool use, structured outputs, evals, human-in-the-loop, Python]

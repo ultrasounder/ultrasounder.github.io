@@ -1,0 +1,7 @@
+{% comment %}
+  Numbered step cards. Define the steps in the page's front matter:
+    approach:
+      - title: Lane margining
+        text: "What it measured and why."
+  then call {% include steps.html items=page.approach %} in the body.
+{% endcomment %}<ol class="steps steps--{{ include.items.size }}">{% for s in include.items %}<li><strong>{{ s.title }}</strong>{{ s.text }}</li>{% endfor %}</ol>

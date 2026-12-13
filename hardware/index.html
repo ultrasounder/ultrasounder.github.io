@@ -1,0 +1,77 @@
+---
+layout: default
+title: Hardware validation and signal integrity
+description: "Hardware validation, signal integrity and memory reliability: DDR5 and PCIe margining, root cause at environmental corners, production-readiness gates and RAS."
+---
+{% assign track = site.data.tracks | where: "id", "hardware" | first %}
+
+<header class="page-head graph-paper">
+  <div class="wrap">
+    <p class="eyebrow">{{ track.label }}</p>
+    <h1>{{ track.title }}</h1>
+    <p class="page-head__dek">I validate memory and high-speed I/O on server platforms, find root cause at the corners, and turn the data into production decisions. Before that: fifteen years of board design, bring-up, failure analysis and factory ramps.</p>
+    <div class="page-head__actions">
+      <a class="btn btn--primary" href="{{ '/work/' | relative_url }}">Case studies <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn" href="{{ '/projects/' | relative_url }}">Projects</a>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <div class="section__head"><h2 class="section__title">What I do</h2></div>
+      <ul class="bullets">
+        <li><strong>Margining that ends in a decision.</strong> PCIe lane margining in both link directions at BER <span class="nowrap">1e-9</span> to <span class="nowrap">1e-11</span>, per-lane eye scans, TX equalization presets and AER; DDR5 read/write Vref margins re-baselined on every BIOS/AGESA release.</li>
+        <li><strong>Root cause at the corners.</strong> Environmental-chamber DoEs with A/B baselines and trial IDs, confirmed with channel simulation: IBIS-AMI models, extracted board channels and connector models.</li>
+        <li><strong>The customer side of silicon-vendor debug.</strong> I bring up the lab toolchain myself and work tool, PHY-firmware and BIOS issues directly with silicon-vendor field engineers.</li>
+        <li><strong>Fifteen years of failure analysis behind it.</strong> Field RCA at Illumina, FDA-regulated NPI at Cepheid, factory ramps at Amazon Lab126.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="section__head"><h2 class="section__title">By the numbers</h2></div>
+      <dl class="specs">
+        <div><dt><span class="nowrap">1e-9</span> → <span class="nowrap">1e-11</span></dt><dd>BER depth of PCIe lane margining, in both link directions</dd></div>
+        <div><dt>+50%</dt><dd>worst-edge DDR5 read margin after a BIOS re-baseline, repeated three times</dd></div>
+        <div><dt>Gen4 → Gen1</dt><dd>a boot-SSD downtrain traced to a connector rated only for Gen3</dd></div>
+        <div><dt>0.15%</dt><dd>field-solver match to the fab's solved values on inner striplines</dd></div>
+        <div><dt>$100K/qtr</dt><dd>saved by an LED-driver field fix at Illumina</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head"><h2 class="section__title">Case studies</h2></div>
+    {% assign items = site.work | where_exp: "w", "w.tracks contains 'hardware'" | sort: "order" %}
+    {% include work-list.html items=items %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title">Signal-integrity work in the open</h2>
+      <a class="section__more" href="{{ '/projects/' | relative_url }}">All projects →</a>
+    </div>
+    <div class="cards">
+      {% assign projects = site.projects | where_exp: "x", "x.tracks contains 'hardware'" | sort: "order" %}
+      {% for proj in projects %}{% include project-card.html p=proj %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head"><h2 class="section__title">Methods and tools</h2></div>
+    <div class="skill-groups">
+      {% for g in site.data.skills %}{% if g.tracks contains "hardware" %}
+      <div>
+        <h3>{{ g.group }}</h3>
+        <ul>{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>

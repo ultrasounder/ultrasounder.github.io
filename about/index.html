@@ -1,0 +1,35 @@
+---
+layout: default
+title: About
+description: "About Ananth Vankipuram: electrical engineer, hardware validation and signal integrity, AI-enabled validation workflows."
+---
+{% assign p = site.data.profile %}
+<header class="page-head graph-paper">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h1>Hardware from architecture to production, and now the tools around it.</h1>
+  </div>
+</header>
+
+<div class="wrap about">
+  <div>
+    <img class="about__photo" src="{{ '/images/ananth.jpg' | relative_url }}" alt="Portrait of Ananth Vankipuram" width="576" height="576">
+  </div>
+  <div class="prose">
+    <p>I'm an electrical engineer with an MSEE and {{ p.years }} of taking hardware from architecture to production, across consumer, FDA-regulated medical and data-center products.</p>
+    <p>At Cisco I validate DDR5 memory and PCIe Gen4 NVMe margins on an AMD EPYC Embedded server platform: I find root cause at the environmental corners, work with silicon-vendor engineers, and turn raw test data into production-readiness decisions. Before that I architected the embedded computing platform for a molecular-diagnostics instrument at Cepheid, ran field failure analysis at Illumina, designed distributed embedded systems at Omnicell, and took the Kindle Fire HD camera through its factory ramp at Amazon Lab126.</p>
+    <p>Along the way I started building the software around the hardware: Python tools that grade margin data, and AI agents that do evidence collection and triage while deterministic code does the math and a person approves anything that acts. <a href="{{ '/projects/linktriage/' | relative_url }}">LinkTriage</a> is the public version of that idea.</p>
+    {% include todo.html text="Add one or two sentences in your own voice: what got you into hardware, and what you enjoy about the work." %}
+
+    <h2>Outside engineering</h2>
+    <p>I write about modernity and the Western canon: what happens when rationality, optimization and technological power become the default language for living. The <a href="{{ '/modernity/' | relative_url }}">essays live here</a>.</p>
+
+    <h2>Contact</h2>
+    <p>
+      {% if p.links.email and p.links.email != "" %}Email <a href="mailto:{{ p.links.email }}">{{ p.links.email }}</a> · {% endif %}
+      {% if p.links.linkedin and p.links.linkedin != "" %}<a href="{{ p.links.linkedin }}">LinkedIn</a> · {% endif %}
+      <a href="{{ p.links.github }}">GitHub</a>
+    </p>
+    {% include todo.html text="Add your LinkedIn URL and a public email address in _data/profile.yml (links: linkedin, email)." %}
+  </div>
+</div>

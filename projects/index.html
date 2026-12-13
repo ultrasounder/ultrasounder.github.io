@@ -1,0 +1,13 @@
+---
+layout: page
+title: Projects
+eyebrow: Open source
+dek: "Tools I build on my own time and hardware, with public data only. Each one is a working version of something I do at work."
+---
+<div class="wrap" style="padding-bottom:4rem">
+  <div class="cards">
+    {% assign projects = site.projects | sort: "order" %}
+    {% for proj in projects %}{% include project-card.html p=proj %}{% endfor %}
+  </div>
+  <p class="muted" style="margin-top:2rem;font-size:1rem">More experiments and forks are on <a href="{{ site.data.profile.links.github }}">GitHub</a>.</p>
+</div>

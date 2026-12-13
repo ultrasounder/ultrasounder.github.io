@@ -1,0 +1,31 @@
+# Builds the site with the same Jekyll image GitHub Pages uses, on every pull
+# request, so a broken template shows up as a failed check before you merge.
+# It does not deploy anything; Pages still publishes from the main branch.
+name: Check site build
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Build with the GitHub Pages Jekyll image
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Confirm key pages were generated
+        run: |
+          for f in index.html work/index.html projects/index.html notes/index.html resume/index.html about/index.html hardware/index.html ai/index.html modernity/index.html; do
+            test -s "_site/$f" || { echo "Missing _site/$f"; exit 1; }
+          done
+          echo "All key pages built."

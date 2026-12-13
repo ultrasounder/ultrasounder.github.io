@@ -1,0 +1,69 @@
+# Site-wide settings. Your name, headline, links and resume files live in
+# _data/profile.yml; most day-to-day edits happen there and in _work/, _projects/, _posts/.
+# Restart `bundle exec jekyll serve` after editing this file (it is not live-reloaded).
+
+title: Ananth Vankipuram
+description: >-
+  Hardware validation and signal-integrity engineer: DDR5 and PCIe margining,
+  memory and storage qualification, RAS, and AI agents for hardware triage.
+url: "https://ultrasounder.github.io"
+baseurl: ""
+lang: en
+timezone: America/Los_Angeles
+
+author:
+  name: Ananth Vankipuram
+  url: "https://ultrasounder.github.io"
+
+# GitHub Pages builds this site with Jekyll 3.10 and allows only whitelisted
+# plugins. These three are on the list; do not add others without checking
+# https://pages.github.com/versions/
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+# Notes (blog posts in _posts/) are published at /notes/<slug>/
+permalink: /notes/:title/
+
+collections:
+  work:            # professional case studies, one file per story, in _work/
+    output: true
+    permalink: /work/:name/
+  projects:        # open-source projects, one file per repo, in _projects/
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: work }
+    values: { layout: case-study }
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { image: /images/ananth.jpg }
+
+feed:
+  path: feed.xml
+
+# Files that exist in the repo but are not part of the website.
+exclude:
+  - README.md
+  - PUBLISHING-CHECKLIST.md
+  - extras/
+  - scripts/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - package.json
+  - yarn.lock
+  - vendor/
+  - .vscode/
+  - .jekyll-cache/

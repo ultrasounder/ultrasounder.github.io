@@ -1,0 +1,78 @@
+---
+layout: default
+title: AI for hardware validation
+description: "AI agents grounded in hardware validation data: deterministic math, schema-validated verdicts, evals and human approval for anything that acts."
+---
+{% assign track = site.data.tracks | where: "id", "ai" | first %}
+{% assign lt = site.projects | where: "slug", "linktriage" | first %}
+
+<header class="page-head graph-paper">
+  <div class="wrap">
+    <p class="eyebrow">{{ track.label }}</p>
+    <h1>{{ track.title }}</h1>
+    <p class="page-head__dek">Hardware validation produces more evidence than anyone can read: margin logs, eye scans, AER counters, BMC and boot-loader logs. I build agents that collect it, cite it and stop when the data runs out, while deterministic code does the math and a person approves anything that acts.</p>
+    <div class="page-head__actions">
+      {% if lt %}<a class="btn btn--primary" href="{{ lt.url | relative_url }}">LinkTriage <span class="arrow" aria-hidden="true">→</span></a>{% endif %}
+      <a class="btn" href="{{ '/work/' | relative_url }}">Case studies</a>
+    </div>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap two-col">
+    <div>
+      <div class="section__head"><h2 class="section__title">How I build with AI</h2></div>
+      <ul class="bullets">
+        <li><strong>Deterministic code computes every number.</strong> The model reads tool results, explains and drafts; it never does the arithmetic.</li>
+        <li><strong>Verdicts are schema-validated.</strong> PASS, MARGINAL, FAIL, or INSUFFICIENT_DATA, which is a legitimate answer and never a guess.</li>
+        <li><strong>AI drafts, the engineer verifies.</strong> Cross-checking an AI-drafted test plan caught a reversed preset-direction mapping before it cost chamber time.</li>
+        <li><strong>Humans approve anything that acts.</strong> Every step lands in an audit trail.</li>
+        <li><strong>Evals before claims.</strong> Golden cases, a failure taxonomy, numeric-fidelity checks and cost per run.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="section__head"><h2 class="section__title">Why hardware is different</h2></div>
+      <ul class="bullets">
+        <li>Numbers carry units, limits and corners, and a wrong one can ship.</li>
+        <li>The evidence is scattered across instruments, logs, firmware and inventory systems.</li>
+        <li>Escalations cross company lines, so every evidence packet has to stand on its own.</li>
+        <li>Sometimes the right answer is "not enough data yet," and the system has to be able to say so.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title">Built in public</h2>
+      <a class="section__more" href="{{ '/projects/' | relative_url }}">All projects →</a>
+    </div>
+    <div class="cards">
+      {% assign projects = site.projects | where_exp: "x", "x.tracks contains 'ai'" | sort: "order" %}
+      {% for proj in projects %}{% include project-card.html p=proj %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head"><h2 class="section__title">Case studies</h2></div>
+    {% assign items = site.work | where_exp: "w", "w.tracks contains 'ai'" | sort: "order" %}
+    {% include work-list.html items=items %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head"><h2 class="section__title">Tools</h2></div>
+    <div class="skill-groups">
+      {% for g in site.data.skills %}{% if g.tracks contains "ai" %}
+      <div>
+        <h3>{{ g.group }}</h3>
+        <ul>{% for i in g.items %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>

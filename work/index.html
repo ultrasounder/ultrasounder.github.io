@@ -1,0 +1,10 @@
+---
+layout: page
+title: Case studies
+eyebrow: Work
+dek: "Problems I owned, how I approached them, and what changed. Newest first. Employer details are generalized; the methods and decisions are mine."
+---
+<div class="wrap" style="padding-bottom:4rem">
+  {% assign items = site.work | sort: "order" %}
+  {% include work-list.html items=items %}
+</div>

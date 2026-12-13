@@ -1,0 +1,6 @@
+{% comment %}
+  A note to yourself. Shows as an amber box in local preview (jekyll serve)
+  and is never rendered on the live site (GitHub Pages builds in production).
+  Usage: {% include todo.html text="Add the measured margin delta." %}
+  Find every open TODO: grep -rn "todo.html" _work _projects _posts *.html */*.html
+{% endcomment %}{% unless jekyll.environment == "production" %}<aside class="todo">{{ include.text }}</aside>{% endunless %}

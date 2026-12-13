@@ -1,0 +1,43 @@
+---
+layout: page
+title: Notes
+eyebrow: Engineering notes
+dek: "What changed, what was measured, what surprised me, and which mental model survived contact with the tools."
+---
+<div class="wrap" style="padding-bottom:4rem">
+  {% if site.posts.size > 0 %}
+  <section style="margin-bottom:3rem">
+    <div class="section__head"><h2 class="section__title">Latest</h2><a class="section__more" href="{{ '/feed.xml' | relative_url }}">RSS</a></div>
+    <ol class="list">
+      {% for post in site.posts %}
+      <li class="list__item">
+        <div class="list__meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time></div>
+        <div>
+          <h3 class="list__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          {% if post.dek %}<p class="list__dek">{{ post.dek }}</p>{% endif %}
+          {% include tags.html items=post.tags limit=6 %}
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% for series in site.data.series %}
+  <section style="margin-bottom:3rem">
+    <div class="section__head"><h2 class="section__title">{{ series.title }}</h2></div>
+    <p class="section__intro">{{ series.blurb }}</p>
+    <ol class="list">
+      {% for item in series.items %}
+      <li class="list__item">
+        <div class="list__meta">{% if item.date and item.date != "" %}{{ item.date | date: "%d %b %Y" }}{% else %}After the contest{% endif %}</div>
+        <div>
+          <h3 class="list__title">{% if item.url and item.url != "" %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% else %}{{ item.title }}<span class="list__status">{% include status.html status="Draft" %}</span>{% endif %}</h3>
+          <p class="list__dek">{{ item.dek }}</p>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>

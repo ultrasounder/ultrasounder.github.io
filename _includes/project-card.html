@@ -1,0 +1,14 @@
+{% comment %} Usage: {% include project-card.html p=project %} {% endcomment %}
+<article class="card">
+  <div class="card__top">
+    <span class="card__kicker">{{ include.p.kicker }}</span>
+    {% include status.html status=include.p.status %}
+  </div>
+  <h3 class="card__title"><a href="{{ include.p.url | relative_url }}">{{ include.p.title }}</a></h3>
+  <p class="card__text">{{ include.p.summary }}</p>
+  {% if include.p.metric %}<p class="card__metric">{{ include.p.metric }}</p>{% endif %}
+  <div class="card__foot">
+    <a href="{{ include.p.url | relative_url }}">Read more <span aria-hidden="true">→</span></a>
+    {% if include.p.repo %}<a href="{{ include.p.repo }}">Repo <span aria-hidden="true">↗</span></a>{% endif %}
+  </div>
+</article>

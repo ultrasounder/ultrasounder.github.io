@@ -1,0 +1,11 @@
+<div class="tracks">
+  {% for t in site.data.tracks %}
+  <a class="track" href="{{ t.url | relative_url }}">
+    <span class="track__arrow" aria-hidden="true">→</span>
+    <span class="track__label">{{ t.label }}</span>
+    <h3 class="track__title">{{ t.title }}</h3>
+    <p class="track__pitch">{{ t.pitch }}</p>
+    <p class="track__keys">{{ t.keywords | join: " · " }}</p>
+  </a>
+  {% endfor %}
+</div>

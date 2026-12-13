@@ -1,0 +1,47 @@
+# Skill groups for /resume/ and the track pages. `tracks` controls which
+# track page shows the group.
+
+- group: "Hardware validation and SI/PI"
+  tracks: [hardware]
+  items:
+    - "PCIe Gen3/Gen4 link training and lane margining (BER 1e-9 to 1e-11)"
+    - "Eye scans, TX equalization presets, Advanced Error Reporting (AER), NVMe/M.2"
+    - "DDR5 read/write Vref margining, on-die termination (ODT)"
+    - "Channel simulation: MATLAB Serial Link Designer, IBIS-AMI, S-parameters"
+    - "PCB stackup and controlled-impedance design"
+
+- group: "Platforms and firmware"
+  tracks: [hardware, ai]
+  items:
+    - "AMD EPYC Embedded (Zen 5) server platforms"
+    - "BIOS/UEFI and AGESA configuration; BMC serial console; boot-loader log analysis"
+    - "Embedded Linux: Ubuntu Server, kernel parameters, lspci/setpci, sysfs"
+    - "Android bring-up (ADB)"
+
+- group: "Software, data and AI"
+  tracks: [hardware, ai]
+  items:
+    - "Python (parsers, automated pass/fail grading, Excel reporting, visualization), C, MATLAB, Bash"
+    - "Statistical data analysis"
+    - "LLM agents: tool use, structured outputs, evaluation frameworks"
+    - "AI-assisted validation workflows (Claude, ChatGPT)"
+
+- group: "Design and lab"
+  tracks: [hardware]
+  items:
+    - "Altium Designer (schematic, layout, HDI, SI/PI analysis), LTspice"
+    - "Oscilloscopes, spectrum and logic analyzers, NI data acquisition"
+
+- group: "Product lifecycle"
+  tracks: [hardware]
+  items:
+    - "NPI (EVT/DVT), DFMEA, failure analysis and corrective action"
+    - "EMI/EMC and IEC 61010-1 safety compliance"
+    - "Agile PLM/BOM management, contract manufacturing and factory ramps"
+
+- group: "Working with people"
+  tracks: [hardware, ai]
+  items:
+    - "Silicon-vendor and supplier escalations"
+    - "Cross-functional leadership"
+    - "Test reports and one-page executive summaries"
